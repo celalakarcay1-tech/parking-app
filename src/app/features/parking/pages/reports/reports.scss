@@ -1,0 +1,150 @@
+.reports-page {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+.page-header {
+  margin-bottom: 2rem;
+
+  h1 {
+    margin: 0 0 0.5rem 0;
+    color: #1e1e1e;
+    font-size: 2.5rem;
+    font-weight: 700;
+  }
+
+  .subtitle {
+    margin: 0;
+    color: #6c757d;
+    font-size: 1.125rem;
+  }
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.stat-card {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s, box-shadow 0.2s;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+  }
+
+  .stat-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.75rem;
+    color: #ffffff;
+    flex-shrink: 0;
+
+    &.occupied {
+      background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+    }
+
+    &.available {
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    }
+
+    &.total {
+      background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+    }
+
+    &.rate {
+      background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+    }
+
+    &.revenue {
+      background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
+    }
+
+    &.transactions {
+      background: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%);
+    }
+
+    &.total-revenue {
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    }
+  }
+
+  .stat-content {
+    flex: 1;
+
+    h3 {
+      margin: 0 0 0.25rem 0;
+      font-size: 2rem;
+      font-weight: 700;
+      color: #1e1e1e;
+    }
+
+    p {
+      margin: 0;
+      color: #6c757d;
+      font-size: 0.875rem;
+      font-weight: 500;
+    }
+  }
+}
+
+.charts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+  gap: 2rem;
+  margin-bottom: 2rem;
+
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.chart-card {
+  h2 {
+    margin: 0 0 1.5rem 0;
+    color: #1e1e1e;
+    font-size: 1.5rem;
+    font-weight: 600;
+  }
+}
+
+.transactions-card {
+  margin-bottom: 2rem;
+
+  .card-header {
+    margin-bottom: 1.5rem;
+
+    h2 {
+      margin: 0 0 0.5rem 0;
+      color: #1e1e1e;
+      font-size: 1.5rem;
+      font-weight: 600;
+    }
+
+    .card-subtitle {
+      margin: 0;
+      color: #6c757d;
+      font-size: 0.875rem;
+    }
+  }
+}
+
+.text-center {
+  text-align: center;
+  padding: 2rem;
+  color: #6c757d;
+}

@@ -1,0 +1,54 @@
+<div class="main-layout">
+  <!-- Header -->
+  <header class="header">
+    <div class="header-content">
+      <div class="header-left">
+        <button 
+          pButton 
+          icon="pi pi-bars" 
+          class="p-button-text p-button-lg"
+          (click)="toggleSidebar()">
+        </button>
+        <div class="logo">
+          <span class="logo-text">İGA Otopark Yönetimi</span>
+        </div>
+      </div>
+      <div class="header-right">
+        <p-avatar label="A" shape="circle" styleClass="mr-2"></p-avatar>
+        <span class="user-name">Admin</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Drawer (Sidebar) -->
+  <p-drawer 
+    [(visible)]="sidebarVisible" 
+    position="left"
+    [modal]="true"
+    [dismissible]="true"
+    [closable]="true"
+    styleClass="app-drawer">
+    <ng-template pTemplate="header">
+      <div class="drawer-header">
+        <h2>İGA Otopark</h2>
+      </div>
+    </ng-template>
+    <nav class="drawer-nav">
+      <a 
+        *ngFor="let item of menuItems" 
+        [routerLink]="item.route"
+        routerLinkActive="active"
+        class="nav-item"
+        (click)="sidebarVisible = false">
+        <i [class]="item.icon"></i>
+        <span>{{ item.label }}</span>
+      </a>
+    </nav>
+  </p-drawer>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <router-outlet></router-outlet>
+  </main>
+</div>
+

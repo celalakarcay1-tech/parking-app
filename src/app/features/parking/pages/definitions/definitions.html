@@ -1,0 +1,156 @@
+<div class="definitions-page">
+  <div class="page-header">
+    <div>
+      <h1>Park Yeri Tanımları</h1>
+      <p class="subtitle">Otopark park yeri tanımlarını yönetin</p>
+    </div>
+    <button 
+      pButton 
+      label="Yeni Park Yeri Ekle" 
+      icon="pi pi-plus"
+      class="add-button"
+      (click)="openNew()">
+    </button>
+  </div>
+
+  <div class="p-card">
+    <p-table 
+      [value]="(slots$ | async) || []" 
+      [paginator]="true" 
+      [rows]="10" 
+      [responsiveLayout]="'scroll'"
+      styleClass="p-datatable-sm">
+      <ng-template pTemplate="header">
+        <tr>
+          <th>Park Yeri No</th>
+          <th>Tip</th>
+          <th>Durum</th>
+          <th>Doluluk</th>
+          <th>İşlemler</th>
+        </tr>
+      </ng-template>
+      <ng-template pTemplate="body" let-slot>
+        <tr>
+          <td><strong>{{ slot.number }}</strong></td>
+          <td>
+            <p-tag 
+              [value]="slot.type" 
+              [severity]="getTypeSeverity(slot.type)">
+            </p-tag>
+          </td>
+          <td>
+            <p-tag
+              [value]="slot.isActive ? 'Aktif' : 'Pasif'"
+              [severity]="slot.isActive ? 'success' : 'danger'">
+            </p-tag>
+          </td>
+          <td>
+            <p-tag
+              [value]="slot.isOccupied ? 'DOLU' : 'BOŞ'"
+              [severity]="slot.isOccupied ? 'danger' : 'success'">
+            </p-tag>
+          </td>
+          <td>
+            <button 
+              pButton 
+              icon="pi pi-pencil" 
+              class="p-button-text p-button-sm"
+              [disabled]="slot.isOccupied"
+              (click)="editSlot(slot)"
+              pTooltip="Düzenle">
+            </button>
+            <button 
+              pButton 
+              [icon]="slot.isActive ? 'pi pi-eye-slash' : 'pi pi-eye'" 
+              class="p-button-text p-button-sm"
+              [disabled]="slot.isOccupied"
+              (click)="toggleActive(slot)"
+              [pTooltip]="slot.isActive ? 'Pasif Yap' : 'Aktif Yap'">
+            </button>
+            <button 
+              pButton 
+              icon="pi pi-trash" 
+              class="p-button-text p-button-sm p-button-danger"
+              [disabled]="slot.isOccupied"
+              (click)="deleteSlot(slot)"
+              pTooltip="Sil">
+            </button>
+          </td>
+        </tr>
+      </ng-template>
+      <ng-template pTemplate="emptymessage">
+        <tr>
+          <td colspan="5" class="text-center">Park yeri tanımı bulunmamaktadır.</td>
+        </tr>
+      </ng-template>
+    </p-table>
+  </div>
+
+  <!-- Sidebar -->
+  <p-drawer
+    [(visible)]="sidebarVisible"
+    position="right"
+    [modal]="true"
+    [dismissible]="true"
+    [closable]="true"
+    styleClass="park-slot-drawer"
+    [style]="{width: '500px'}">
+    <ng-template pTemplate="header">
+      <div class="drawer-header-content">
+        <h2>{{ selectedSlot ? 'Park Yeri Düzenle' : 'Yeni Park Yeri Ekle' }}</h2>
+      </div>
+    </ng-template>
+    
+    <div class="drawer-content">
+      <div class="p-field">
+        <label for="slotNumber">Park Yeri No *</label>
+        <input 
+          id="slotNumber" 
+          type="text" 
+          pInputText 
+          [(ngModel)]="newSlot.number" 
+          placeholder="Örn: A-01"
+          class="w-full" />
+      </div>
+      <div class="p-field">
+        <label for="slotType">Tip *</label>
+        <p-select
+          id="slotType"
+          [options]="slotTypes"
+          [(ngModel)]="newSlot.type"
+          optionLabel="label"
+          optionValue="value"
+          placeholder="Park yeri tipi seçiniz"
+          styleClass="w-full">
+        </p-select>
+      </div>
+      <div class="p-field">
+        <label class="checkbox-label">
+          <input 
+            type="checkbox" 
+            [(ngModel)]="newSlot.isActive" />
+          <span>Aktif</span>
+        </label>
+      </div>
+    </div>
+    
+    <ng-template pTemplate="footer">
+      <div class="drawer-footer">
+        <button 
+          pButton 
+          label="İptal" 
+          icon="pi pi-times" 
+          class="p-button-text"
+          (click)="closeSidebar()">
+        </button>
+        <button 
+          pButton 
+          label="Kaydet" 
+          icon="pi pi-check" 
+          [disabled]="!newSlot.number"
+          (click)="saveSlot()">
+        </button>
+      </div>
+    </ng-template>
+  </p-drawer>
+</div>

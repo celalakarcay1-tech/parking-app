@@ -1,0 +1,39 @@
+<div class="p-card p-p-4">
+  <h3>Park Yerleri</h3>
+  <p-table [value]="slots" responsiveLayout="scroll" [paginator]="true" [rows]="10">
+    <ng-template pTemplate="header">
+      <tr>
+        <th>Numara</th>
+        <th>Durum</th>
+        <th>Plaka</th>
+        <th>Giriş Saati</th>
+        <th>İşlemler</th>
+      </tr>
+    </ng-template>
+    <ng-template pTemplate="body" let-slot>
+      <tr>
+        <td>{{ slot.number }}</td>
+        <td>
+          <p-tag
+            [value]="slot.isOccupied ? 'DOLU' : 'BOŞ'"
+            [severity]="slot.isOccupied ? 'danger' : 'success'">
+          </p-tag>
+        </td>
+        <td>{{ slot.vehiclePlate || "-" }}</td>
+        <td>{{ slot.entryTime ? (slot.entryTime | date: "short") : "-" }}</td>
+        <td>
+          <button
+            pButton
+            type="button"
+            label="Boşa Çıkar"
+            icon="pi pi-times-circle"
+            class="p-button-danger p-button-sm"
+            (click)="onFree(slot.id)"
+            [disabled]="!slot.isOccupied">
+          </button>
+        </td>
+      </tr>
+    </ng-template>
+  </p-table>
+</div>
+

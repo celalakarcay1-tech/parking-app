@@ -1,0 +1,827 @@
+/* PrimeNG CSS - CDN'den yükleniyor, index.html'de tanımlı */
+
+/* PrimeNG Temel Stilleri */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background: #f8f9fa;
+  color: #495057;
+}
+
+/* PrimeNG Card Stilleri */
+.p-card {
+  background: #ffffff;
+  color: #495057;
+  box-shadow: 0 2px 1px -1px rgba(0, 0, 0, 0.2), 0 1px 1px 0 rgba(0, 0, 0, 0.14), 0 1px 3px 0 rgba(0, 0, 0, 0.12);
+  border-radius: 4px;
+  padding: 1.5rem;
+}
+
+.p-card .p-card-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+/* PrimeNG Button Stilleri */
+.p-button {
+  color: #ffffff;
+  background: #007bff;
+  border: 1px solid #007bff;
+  padding: 0.5rem 1rem;
+  font-size: 1rem;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+
+.p-button:hover {
+  background: #0056b3;
+  border-color: #0056b3;
+}
+
+.p-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.p-button-danger {
+  background: #dc3545;
+  border-color: #dc3545;
+}
+
+.p-button-danger:hover {
+  background: #c82333;
+  border-color: #bd2130;
+}
+
+.p-button-sm {
+  padding: 0.25rem 0.5rem;
+  font-size: 0.875rem;
+}
+
+/* PrimeNG Table Stilleri */
+.p-datatable {
+  background: #ffffff;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.p-datatable .p-datatable-thead > tr > th {
+  background: #f8f9fa;
+  color: #495057;
+  text-align: left;
+  padding: 1rem;
+  border: 1px solid #dee2e6;
+  font-weight: 600;
+}
+
+.p-datatable .p-datatable-tbody > tr > td {
+  padding: 1rem;
+  border: 1px solid #dee2e6;
+}
+
+.p-datatable .p-datatable-tbody > tr:hover {
+  background: #f8f9fa;
+}
+
+/* PrimeNG Tag Stilleri */
+.p-tag {
+  display: inline-block;
+  padding: 0.25rem 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  border-radius: 4px;
+}
+
+.p-tag.p-tag-success {
+  background: #28a745;
+  color: #ffffff;
+}
+
+.p-tag.p-tag-danger {
+  background: #dc3545;
+  color: #ffffff;
+}
+
+/* PrimeNG Select Stilleri - PrimeNG'nin kendi stillerini kullanıyoruz */
+/* Manuel stiller kaldırıldı, PrimeNG CDN'den yüklenen stiller kullanılıyor */
+
+/* PrimeNG Select Panel Overlay - Genel */
+::ng-deep .p-select-overlay-panel {
+  z-index: 10001 !important;
+  overflow: visible !important;
+  position: fixed !important;
+}
+
+::ng-deep .p-select-panel {
+  z-index: 10001 !important;
+  overflow: visible !important;
+  max-height: 200px !important;
+  overflow-y: auto !important;
+  overflow-x: visible !important;
+  position: fixed !important;
+}
+
+/* Select overlay'in container'ı */
+::ng-deep .p-select-overlay-panel,
+::ng-deep .p-select-overlay-panel .p-select-list-wrapper {
+  overflow: visible !important;
+  max-height: 200px !important;
+  overflow-y: auto !important;
+}
+
+/* Dialog içindeki Select overlay için yüksek z-index */
+::ng-deep .p-dialog .p-select-overlay,
+::ng-deep .p-dialog .p-select-panel,
+::ng-deep .p-dialog .p-select-dropdown,
+::ng-deep .p-dialog [pSelectPanel],
+::ng-deep .p-dialog .p-select-overlay-panel,
+::ng-deep .p-dialog ~ .p-select-overlay-panel {
+  z-index: 10002 !important;
+  overflow: visible !important;
+}
+
+/* Dialog içindeki tüm overlay'ler için */
+::ng-deep .p-dialog .p-component-overlay,
+::ng-deep .p-dialog .p-overlaypanel {
+  z-index: 10002 !important;
+}
+
+/* Select overlay'in alt kısmının görünmesi için - tüm durumlar */
+::ng-deep .p-select-overlay-panel .p-select-list,
+::ng-deep .p-select-panel .p-select-list {
+  overflow: visible !important;
+}
+
+/* Dialog açıkken Select overlay'in body'ye eklenmesi durumu */
+::ng-deep body:has(.p-dialog-mask) .p-select-overlay-panel,
+::ng-deep .p-dialog-mask ~ .p-select-overlay-panel,
+::ng-deep .p-dialog-wrapper ~ .p-select-overlay-panel {
+  z-index: 10002 !important;
+  overflow: visible !important;
+  max-height: 200px !important;
+  overflow-y: auto !important;
+}
+
+/* Select overlay'in içeriği */
+::ng-deep .p-select-overlay-panel .p-select-list-wrapper {
+  overflow: visible !important;
+  max-height: 200px !important;
+  overflow-y: auto !important;
+}
+
+/* PrimeNG Select'in kendi stillerini kullanıyoruz - manuel stiller kaldırıldı */
+
+/* PrimeNG Drawer Stilleri */
+::ng-deep .p-drawer-mask {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  max-width: 100vw !important;
+  max-height: 100vh !important;
+  background: rgba(0, 0, 0, 0.85) !important;
+  backdrop-filter: blur(6px) !important;
+  -webkit-backdrop-filter: blur(6px) !important;
+  z-index: 11000 !important;
+  display: block !important;
+  pointer-events: all !important;
+  animation: maskFadeIn 0.3s ease !important;
+  overflow: hidden !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  opacity: 1 !important;
+}
+
+::ng-deep .p-drawer-wrapper {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  z-index: 11000 !important;
+  pointer-events: none !important;
+  overflow: hidden !important;
+}
+
+::ng-deep p-drawer .p-drawer {
+  position: fixed !important;
+  top: 0 !important;
+  bottom: 0 !important;
+  left: auto !important;
+  right: 0 !important;
+  height: 100vh !important;
+  max-height: 100vh !important;
+  min-height: 100vh !important;
+  background: #ffffff !important;
+  box-shadow: -2px 0 20px rgba(0, 0, 0, 0.3) !important;
+  z-index: 11001 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  overflow: hidden !important;
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+::ng-deep p-drawer .p-drawer[position="right"] {
+  right: 0 !important;
+  left: auto !important;
+}
+
+::ng-deep p-drawer .p-drawer[position="left"] {
+  left: 0 !important;
+  right: auto !important;
+}
+
+::ng-deep p-drawer .p-drawer.p-drawer-open {
+  transform: translateX(0) !important;
+}
+
+::ng-deep .p-drawer-header {
+  padding: 2rem 1.5rem !important;
+  border-bottom: 1px solid #e0e0e0 !important;
+  background: #ffffff !important;
+  flex-shrink: 0 !important;
+  position: relative !important;
+  z-index: 1 !important;
+}
+
+::ng-deep .p-drawer-header h2 {
+  margin: 0 !important;
+  color: #1e1e1e !important;
+  font-size: 1.5rem !important;
+  font-weight: 700 !important;
+}
+
+::ng-deep .p-drawer-content {
+  padding: 1.5rem !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  flex: 1 1 auto !important;
+  background: #ffffff !important;
+  min-height: 0 !important;
+  max-height: calc(100vh - 200px) !important;
+  position: relative !important;
+  z-index: 1 !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+::ng-deep .p-drawer-footer {
+  padding: 1.5rem !important;
+  border-top: 1px solid #e0e0e0 !important;
+  background: #ffffff !important;
+  flex-shrink: 0 !important;
+  position: relative !important;
+  z-index: 1 !important;
+  display: flex !important;
+  justify-content: flex-end !important;
+  gap: 1rem !important;
+}
+
+/* Drawer açıkken body scroll'unu engelle */
+::ng-deep body.p-drawer-open,
+::ng-deep body:has(.p-drawer-mask) {
+  overflow: hidden !important;
+  position: fixed !important;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+::ng-deep html.p-drawer-open,
+::ng-deep html:has(.p-drawer-mask) {
+  overflow: hidden !important;
+  height: 100% !important;
+}
+
+/* Drawer açıkken main content'i gizle */
+::ng-deep body:has(.p-drawer-mask) .main-content,
+::ng-deep body.p-drawer-open .main-content,
+::ng-deep body:has(.p-drawer-mask) .definitions-page,
+::ng-deep body.p-drawer-open .definitions-page {
+  overflow: hidden !important;
+  pointer-events: none !important;
+  opacity: 0.3 !important;
+  filter: blur(2px) !important;
+  transition: opacity 0.3s ease, filter 0.3s ease !important;
+}
+
+/* Park Slot Drawer özel stilleri */
+::ng-deep .park-slot-drawer .p-drawer {
+  width: 500px !important;
+  min-width: 500px !important;
+}
+
+@media (max-width: 768px) {
+  ::ng-deep .park-slot-drawer .p-drawer {
+    width: 90vw !important;
+    max-width: 500px !important;
+    min-width: 90vw !important;
+  }
+}
+
+/* Drawer'ın tam ekranı kaplaması için */
+::ng-deep .p-drawer-mask {
+  position: fixed !important;
+  inset: 0 !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  max-width: 100vw !important;
+  max-height: 100vh !important;
+  z-index: 11000 !important;
+  overflow: hidden !important;
+}
+
+::ng-deep .p-drawer-wrapper {
+  position: fixed !important;
+  inset: 0 !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  z-index: 11000 !important;
+  overflow: hidden !important;
+  pointer-events: none !important;
+}
+
+/* Drawer içeriğinin tam görünmesi için */
+::ng-deep .park-slot-drawer .p-drawer {
+  display: flex !important;
+  flex-direction: column !important;
+  height: 100vh !important;
+  max-height: 100vh !important;
+  min-height: 100vh !important;
+}
+
+::ng-deep .park-slot-drawer .p-drawer-header {
+  flex-shrink: 0 !important;
+  flex-grow: 0 !important;
+}
+
+::ng-deep .park-slot-drawer .p-drawer-content {
+  flex: 1 1 auto !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+/* Drawer footer'ın her zaman görünmesi için */
+::ng-deep .park-slot-drawer .p-drawer-footer {
+  flex-shrink: 0 !important;
+  flex-grow: 0 !important;
+  margin-top: auto !important;
+}
+
+/* Drawer içindeki Select overlay için yüksek z-index */
+::ng-deep .p-drawer .p-select-overlay,
+::ng-deep .p-drawer .p-select-panel,
+::ng-deep .p-drawer .p-select-dropdown,
+::ng-deep .p-drawer [pSelectPanel],
+::ng-deep .p-drawer .p-select-overlay-panel,
+::ng-deep .p-drawer ~ .p-select-overlay-panel {
+  z-index: 11002 !important;
+  overflow: visible !important;
+}
+
+/* Drawer açıkken Select overlay'in body'ye eklenmesi durumu */
+::ng-deep body:has(.p-drawer-mask) .p-select-overlay-panel,
+::ng-deep .p-drawer-mask ~ .p-select-overlay-panel,
+::ng-deep .p-drawer-wrapper ~ .p-select-overlay-panel {
+  z-index: 11002 !important;
+  overflow: visible !important;
+}
+
+/* PrimeNG Dialog Stilleri - Modern ve Büyük Tasarım */
+::ng-deep .p-dialog {
+  border-radius: 20px !important;
+  box-shadow: 0 25px 80px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(0, 0, 0, 0.05) !important;
+  border: none !important;
+  display: flex !important;
+  flex-direction: column !important;
+  position: relative !important;
+  z-index: 10000 !important;
+  margin: 0 !important;
+  max-width: 700px !important;
+  width: 90% !important;
+  min-width: 550px !important;
+  max-height: calc(100vh - 2rem) !important;
+  overflow: visible !important;
+  background: #ffffff !important;
+  animation: dialogSlideIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+}
+
+@media (max-width: 768px) {
+  ::ng-deep .p-dialog {
+    min-width: auto !important;
+    width: 95% !important;
+    max-width: 95% !important;
+    margin: 1rem !important;
+  }
+  
+  ::ng-deep .p-dialog-header {
+    padding: 1.5rem 1.5rem !important;
+  }
+  
+  ::ng-deep .p-dialog-content {
+    padding: 1.5rem 1.5rem !important;
+  }
+  
+  ::ng-deep .p-dialog-footer {
+    padding: 1rem 1.5rem !important;
+  }
+}
+
+@keyframes dialogSlideIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9) translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+::ng-deep .p-dialog-wrapper {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  z-index: 9999 !important;
+  overflow: visible !important;
+  pointer-events: none !important;
+  padding: 1rem !important;
+  box-sizing: border-box !important;
+}
+
+::ng-deep .p-dialog-wrapper .p-dialog {
+  pointer-events: all !important;
+  position: relative !important;
+  top: auto !important;
+  left: auto !important;
+  transform: none !important;
+}
+
+::ng-deep .p-dialog-header {
+  background: linear-gradient(135deg, #1e1e1e 0%, #2d2d2d 100%) !important;
+  color: #ffffff !important;
+  padding: 2.5rem 3rem !important;
+  border-radius: 20px 20px 0 0 !important;
+  border: none !important;
+  border-bottom: 2px solid rgba(255, 255, 255, 0.15) !important;
+  flex-shrink: 0 !important;
+  position: relative !important;
+  z-index: 1 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 2rem !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15) !important;
+}
+
+::ng-deep .p-dialog-header .p-dialog-title {
+  color: #ffffff !important;
+  font-size: 2rem !important;
+  font-weight: 700 !important;
+  margin: 0 !important;
+  flex: 1 !important;
+  letter-spacing: -0.02em !important;
+  position: relative !important;
+  z-index: 1 !important;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.3) !important;
+}
+
+::ng-deep .p-dialog-close-button {
+  color: rgba(255, 255, 255, 0.9) !important;
+  background: rgba(255, 255, 255, 0.15) !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  width: 3rem !important;
+  height: 3rem !important;
+  border-radius: 12px !important;
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  cursor: pointer !important;
+  flex-shrink: 0 !important;
+  padding: 0 !important;
+  position: relative !important;
+  z-index: 2 !important;
+  backdrop-filter: blur(10px) !important;
+}
+
+::ng-deep .p-dialog-close-button:hover {
+  background: rgba(255, 255, 255, 0.25) !important;
+  border-color: rgba(255, 255, 255, 0.4) !important;
+  color: #ffffff !important;
+  transform: scale(1.1) rotate(90deg) !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2) !important;
+}
+
+::ng-deep .p-dialog-close-button:active {
+  transform: scale(0.95) !important;
+  background: rgba(255, 255, 255, 0.15) !important;
+}
+
+::ng-deep .p-dialog-close-icon {
+  font-size: 1.125rem !important;
+  font-weight: 500 !important;
+  line-height: 1 !important;
+}
+
+::ng-deep .p-dialog-content {
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  padding: 3rem 3.5rem !important;
+  background: #ffffff !important;
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  max-height: calc(100vh - 380px) !important;
+  position: relative !important;
+  z-index: 1 !important;
+}
+
+/* Dialog content içindeki form alanları için overflow düzeltmesi */
+::ng-deep .p-dialog-content .p-field {
+  overflow: visible !important;
+  position: relative !important;
+  z-index: 2 !important;
+}
+
+::ng-deep .p-dialog-content .p-select,
+::ng-deep .p-dialog-content p-select {
+  overflow: visible !important;
+  position: relative !important;
+  z-index: 2 !important;
+}
+
+/* Dialog içindeki Select wrapper */
+::ng-deep .p-dialog-content .p-select-wrapper {
+  overflow: visible !important;
+  position: relative !important;
+  z-index: 2 !important;
+}
+
+::ng-deep .p-dialog-content::-webkit-scrollbar {
+  width: 8px !important;
+}
+
+::ng-deep .p-dialog-content::-webkit-scrollbar-track {
+  background: #f5f5f5 !important;
+  border-radius: 4px !important;
+}
+
+::ng-deep .p-dialog-content::-webkit-scrollbar-thumb {
+  background: #1e1e1e !important;
+  border-radius: 4px !important;
+}
+
+::ng-deep .p-dialog-content::-webkit-scrollbar-thumb:hover {
+  background: #424242 !important;
+}
+
+::ng-deep .p-dialog-footer {
+  background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%) !important;
+  padding: 2rem 3.5rem !important;
+  border-top: 2px solid rgba(0, 0, 0, 0.08) !important;
+  border-radius: 0 0 20px 20px !important;
+  display: flex !important;
+  justify-content: flex-end !important;
+  gap: 1.25rem !important;
+  flex-shrink: 0 !important;
+  position: relative !important;
+  z-index: 10001 !important;
+  overflow: visible !important;
+  box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.08) !important;
+}
+
+::ng-deep .p-dialog-mask {
+  background: rgba(0, 0, 0, 0.5) !important;
+  backdrop-filter: blur(4px) !important;
+  -webkit-backdrop-filter: blur(4px) !important;
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  z-index: 9998 !important;
+  overflow: hidden !important;
+  pointer-events: all !important;
+  animation: maskFadeIn 0.3s ease !important;
+}
+
+@keyframes maskFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Dialog açıkken body scroll'unu engelle */
+::ng-deep body.p-dialog-open {
+  overflow: hidden !important;
+}
+
+::ng-deep html.p-dialog-open {
+  overflow: hidden !important;
+}
+
+::ng-deep .park-dialog {
+  .p-dialog {
+    max-width: 700px !important;
+    width: 90% !important;
+    min-width: 550px !important;
+  }
+  
+  .p-dialog-content {
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    padding: 3rem 3.5rem !important;
+  }
+  
+  @media (max-width: 768px) {
+    .p-dialog {
+      min-width: auto !important;
+      width: 95% !important;
+      max-width: 95% !important;
+    }
+    
+    .p-dialog-content {
+      padding: 2rem 1.5rem !important;
+    }
+  }
+}
+
+/* Dialog içindeki form alanları - Modern Tasarım */
+::ng-deep .park-dialog .p-field {
+  margin-bottom: 2.5rem !important;
+}
+
+::ng-deep .park-dialog .p-field label {
+  display: block !important;
+  margin-bottom: 1rem !important;
+  font-weight: 600 !important;
+  color: #1e1e1e !important;
+  font-size: 1.125rem !important;
+  letter-spacing: -0.01em !important;
+}
+
+::ng-deep .park-dialog .p-field input[type="text"],
+::ng-deep .park-dialog .p-field .p-select,
+::ng-deep .park-dialog .p-field p-select {
+  width: 100% !important;
+  padding: 1.25rem 1.5rem !important;
+  border: 2px solid rgba(0, 0, 0, 0.12) !important;
+  border-radius: 10px !important;
+  font-size: 1.125rem !important;
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+  background: #ffffff !important;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08) !important;
+  min-height: 3.5rem !important;
+}
+
+::ng-deep .park-dialog .p-field input[type="text"]:focus,
+::ng-deep .park-dialog .p-field .p-select:focus,
+::ng-deep .park-dialog .p-field p-select:focus {
+  outline: none !important;
+  border-color: #1e1e1e !important;
+  border-width: 2px !important;
+  box-shadow: 0 0 0 4px rgba(30, 30, 30, 0.1), 0 4px 12px rgba(0, 0, 0, 0.1) !important;
+  transform: translateY(-2px) !important;
+}
+
+::ng-deep .park-dialog .p-field input[type="text"]:hover,
+::ng-deep .park-dialog .p-field .p-select:hover {
+  border-color: rgba(0, 0, 0, 0.2) !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08) !important;
+}
+
+::ng-deep .park-dialog .p-field input[type="checkbox"] {
+  margin-right: 0.75rem !important;
+  width: 1.5rem !important;
+  height: 1.5rem !important;
+  cursor: pointer !important;
+  border-radius: 4px !important;
+  border: 2px solid rgba(0, 0, 0, 0.2) !important;
+  transition: all 0.2s ease !important;
+}
+
+::ng-deep .park-dialog .p-field input[type="checkbox"]:checked {
+  background: #1e1e1e !important;
+  border-color: #1e1e1e !important;
+}
+
+::ng-deep .park-dialog .p-field .checkbox-label {
+  display: flex !important;
+  align-items: center !important;
+  gap: 1rem !important;
+  cursor: pointer !important;
+  font-size: 1.125rem !important;
+  font-weight: 500 !important;
+  color: #1e1e1e !important;
+  padding: 1rem 0 !important;
+}
+
+/* Dialog footer butonları */
+::ng-deep .park-dialog .p-dialog-footer .p-button {
+  padding: 0.875rem 2rem !important;
+  font-size: 1rem !important;
+  font-weight: 600 !important;
+  border-radius: 10px !important;
+  min-height: 3rem !important;
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+}
+
+::ng-deep .park-dialog .p-dialog-footer .p-button:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15) !important;
+}
+
+::ng-deep .park-dialog .p-dialog-footer .p-button:active {
+  transform: translateY(0) !important;
+}
+
+/* PrimeNG Input Stilleri */
+.p-inputtext {
+  width: 100%;
+  padding: 0.5rem;
+  font-size: 1rem;
+  color: #495057;
+  background: #ffffff;
+  border: 1px solid #ced4da;
+  border-radius: 4px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.p-inputtext:focus {
+  outline: 0 none;
+  outline-offset: 0;
+  box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+  border-color: #007bff;
+}
+
+/* PrimeNG Utility Classes */
+.p-p-4 {
+  padding: 1.5rem;
+}
+
+.p-mt-3 {
+  margin-top: 1rem;
+}
+
+.p-fluid {
+  width: 100%;
+}
+
+.p-formgrid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 1rem;
+}
+
+.p-col-12 {
+  grid-column: span 12;
+}
+
+@media (min-width: 768px) {
+  .p-md-6 {
+    grid-column: span 6;
+  }
+}
+
+.p-field {
+  margin-bottom: 1rem;
+}
+
+.p-field label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+}
+

@@ -1,0 +1,144 @@
+<div class="reports-page">
+  <div class="page-header">
+    <h1>Raporlar ve İstatistikler</h1>
+    <p class="subtitle">Otopark işlemleri ve istatistikleri</p>
+  </div>
+
+  <!-- İstatistik Kartları -->
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-icon occupied">
+        <i class="pi pi-car"></i>
+      </div>
+      <div class="stat-content">
+        <h3>{{ stats.occupiedSlots }}</h3>
+        <p>Dolu Park Yeri</p>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon available">
+        <i class="pi pi-check-circle"></i>
+      </div>
+      <div class="stat-content">
+        <h3>{{ stats.availableSlots }}</h3>
+        <p>Boş Park Yeri</p>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon total">
+        <i class="pi pi-th-large"></i>
+      </div>
+      <div class="stat-content">
+        <h3>{{ stats.totalSlots }}</h3>
+        <p>Toplam Park Yeri</p>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon rate">
+        <i class="pi pi-percentage"></i>
+      </div>
+      <div class="stat-content">
+        <h3>%{{ stats.occupancyRate }}</h3>
+        <p>Doluluk Oranı</p>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon revenue">
+        <i class="pi pi-money-bill"></i>
+      </div>
+      <div class="stat-content">
+        <h3>₺{{ stats.todayRevenue }}</h3>
+        <p>Bugünkü Gelir</p>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon transactions">
+        <i class="pi pi-chart-line"></i>
+      </div>
+      <div class="stat-content">
+        <h3>{{ stats.todayTransactions }}</h3>
+        <p>Bugünkü İşlem</p>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon total-revenue">
+        <i class="pi pi-wallet"></i>
+      </div>
+      <div class="stat-content">
+        <h3>₺{{ stats.totalRevenue }}</h3>
+        <p>Toplam Gelir</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Grafikler -->
+  <div class="charts-grid">
+    <div class="p-card chart-card">
+      <h2>Doluluk Oranı</h2>
+      <p-chart type="doughnut" [data]="occupancyChart" [options]="chartOptions"></p-chart>
+    </div>
+
+    <div class="p-card chart-card">
+      <h2>Günlük Gelir Trendi</h2>
+      <p-chart type="line" [data]="revenueChart" [options]="chartOptions"></p-chart>
+    </div>
+
+    <div class="p-card chart-card">
+      <h2>Günlük İşlemler</h2>
+      <p-chart type="line" [data]="dailyTransactionsChart" [options]="chartOptions"></p-chart>
+    </div>
+  </div>
+
+  <!-- İşlem Geçmişi -->
+  <div class="p-card transactions-card">
+    <div class="card-header">
+      <h2>İşlem Geçmişi</h2>
+      <p class="card-subtitle">Tüm araç giriş/çıkış işlemleri</p>
+    </div>
+    <p-table
+      [value]="(transactions$ | async) || []"
+      [paginator]="true"
+      [rows]="15"
+      [responsiveLayout]="'scroll'"
+      styleClass="p-datatable-sm">
+      <ng-template pTemplate="header">
+        <tr>
+          <th>Plaka</th>
+          <th>Park Yeri</th>
+          <th>Giriş Saati</th>
+          <th>Çıkış Saati</th>
+          <th>Süre</th>
+          <th>Ücret</th>
+          <th>Ödeme Durumu</th>
+        </tr>
+      </ng-template>
+      <ng-template pTemplate="body" let-transaction>
+        <tr>
+          <td><strong>{{ transaction.vehiclePlate }}</strong></td>
+          <td>{{ transaction.slotNumber }}</td>
+          <td>{{ transaction.entryTime | date:'dd.MM.yyyy HH:mm' }}</td>
+          <td>{{ transaction.exitTime | date:'dd.MM.yyyy HH:mm' }}</td>
+          <td>{{ getDuration(transaction.duration) }}</td>
+          <td><strong>₺{{ transaction.fee }}</strong></td>
+          <td>
+            <p-tag
+              [value]="transaction.paymentStatus === 'paid' ? 'Ödendi' : 'Ödenmedi'"
+              [severity]="transaction.paymentStatus === 'paid' ? 'success' : 'warn'">
+            </p-tag>
+          </td>
+        </tr>
+      </ng-template>
+      <ng-template pTemplate="emptymessage">
+        <tr>
+          <td colspan="7" class="text-center">İşlem geçmişi bulunmamaktadır.</td>
+        </tr>
+      </ng-template>
+    </p-table>
+  </div>
+</div>

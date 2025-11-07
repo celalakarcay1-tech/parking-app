@@ -1,0 +1,194 @@
+<div class="dashboard-container">
+  <div class="dashboard-header">
+    <h1>Dashboard</h1>
+    <p class="subtitle">Otopark Yönetim Sistemi</p>
+  </div>
+
+  <!-- İstatistik Kartları -->
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-icon occupied">
+        <i class="pi pi-car"></i>
+      </div>
+      <div class="stat-content">
+        <h3>{{ stats.occupiedSlots }}</h3>
+        <p>Dolu Park Yeri</p>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon available">
+        <i class="pi pi-check-circle"></i>
+      </div>
+      <div class="stat-content">
+        <h3>{{ stats.availableSlots }}</h3>
+        <p>Boş Park Yeri</p>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon total">
+        <i class="pi pi-th-large"></i>
+      </div>
+      <div class="stat-content">
+        <h3>{{ stats.totalSlots }}</h3>
+        <p>Toplam Park Yeri</p>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon rate">
+        <i class="pi pi-percentage"></i>
+      </div>
+      <div class="stat-content">
+        <h3>%{{ stats.occupancyRate }}</h3>
+        <p>Doluluk Oranı</p>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon revenue">
+        <i class="pi pi-money-bill"></i>
+      </div>
+      <div class="stat-content">
+        <h3>₺{{ stats.todayRevenue }}</h3>
+        <p>Bugünkü Gelir</p>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon transactions">
+        <i class="pi pi-chart-line"></i>
+      </div>
+      <div class="stat-content">
+        <h3>{{ stats.todayTransactions }}</h3>
+        <p>Bugünkü İşlem</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Grafikler -->
+  <div class="charts-grid">
+    <div class="p-card chart-card">
+      <h2>Doluluk Oranı</h2>
+      <p-chart type="doughnut" [data]="occupancyChart" [options]="chartOptions"></p-chart>
+    </div>
+
+    <div class="p-card chart-card">
+      <h2>Günlük Gelir Trendi</h2>
+      <p-chart type="line" [data]="revenueChart" [options]="chartOptions"></p-chart>
+    </div>
+  </div>
+
+  <!-- Park Eden Araçlar -->
+  <div class="p-card vehicles-card">
+    <div class="card-header">
+      <h2>Park Eden Araçlar</h2>
+      <p class="card-subtitle">Şu anda otoparkta bulunan araçlar</p>
+    </div>
+    <p-table 
+      [value]="(parkedVehicles$ | async) || []" 
+      [paginator]="true" 
+      [rows]="10"
+      [responsiveLayout]="'scroll'"
+      styleClass="p-datatable-sm">
+      <ng-template pTemplate="header">
+        <tr>
+          <th>Plaka</th>
+          <th>Marka/Model</th>
+          <th>Renk</th>
+          <th>Park Yeri</th>
+          <th>Giriş Saati</th>
+          <th>Süre</th>
+          <th>Tahmini Ücret</th>
+          <th>İşlemler</th>
+        </tr>
+      </ng-template>
+      <ng-template pTemplate="body" let-vehicle>
+        <tr>
+          <td><strong>{{ vehicle.plate }}</strong></td>
+          <td>{{ vehicle.brand }} {{ vehicle.model }}</td>
+          <td>{{ vehicle.color }}</td>
+          <td>
+            <p-tag 
+              [value]="'Park Yeri ' + vehicle.slotId" 
+              severity="info">
+            </p-tag>
+          </td>
+          <td>{{ vehicle.entryTime | date:'dd.MM.yyyy HH:mm' }}</td>
+          <td>{{ getDuration(vehicle.entryTime) }}</td>
+          <td><strong>₺{{ calculateCurrentFee(vehicle.entryTime) }}</strong></td>
+          <td>
+            <button
+              pButton
+              icon="pi pi-sign-out"
+              class="p-button-sm p-button-success"
+              label="Çıkış"
+              (click)="handleFree(vehicle.slotId!)">
+            </button>
+          </td>
+        </tr>
+      </ng-template>
+      <ng-template pTemplate="emptymessage">
+        <tr>
+          <td colspan="8" class="text-center">Park eden araç bulunmamaktadır.</td>
+        </tr>
+      </ng-template>
+    </p-table>
+  </div>
+
+  <!-- Park Yerleri Listesi -->
+  <div class="p-card slots-card">
+    <div class="card-header">
+      <h2>Park Yerleri Durumu</h2>
+      <p class="card-subtitle">Tüm park yerlerinin anlık durumu</p>
+    </div>
+    <p-table 
+      [value]="(slots$ | async) || []" 
+      [paginator]="true" 
+      [rows]="10"
+      [responsiveLayout]="'scroll'"
+      styleClass="p-datatable-sm">
+      <ng-template pTemplate="header">
+        <tr>
+          <th>Park Yeri No</th>
+          <th>Tip</th>
+          <th>Durum</th>
+          <th>Plaka</th>
+          <th>Giriş Saati</th>
+          <th>İşlemler</th>
+        </tr>
+      </ng-template>
+      <ng-template pTemplate="body" let-slot>
+        <tr>
+          <td><strong>{{ slot.number }}</strong></td>
+          <td>
+            <p-tag 
+              [value]="slot.type" 
+              [severity]="slot.type === 'VIP' ? 'warn' : slot.type === 'Engelli' ? 'info' : 'secondary'">
+            </p-tag>
+          </td>
+          <td>
+            <p-tag
+              [value]="slot.isOccupied ? 'DOLU' : 'BOŞ'"
+              [severity]="slot.isOccupied ? 'danger' : 'success'">
+            </p-tag>
+          </td>
+          <td>{{ slot.vehiclePlate || '-' }}</td>
+          <td>{{ slot.entryTime ? (slot.entryTime | date:'dd.MM.yyyy HH:mm') : '-' }}</td>
+          <td>
+            <button
+              *ngIf="slot.isOccupied"
+              pButton
+              icon="pi pi-sign-out"
+              class="p-button-sm p-button-success"
+              label="Çıkış"
+              (click)="handleFree(slot.id)">
+            </button>
+            <span *ngIf="!slot.isOccupied" class="text-muted">-</span>
+          </td>
+        </tr>
+      </ng-template>
+    </p-table>
+  </div>
+</div>

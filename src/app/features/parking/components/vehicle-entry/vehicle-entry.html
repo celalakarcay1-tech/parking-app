@@ -1,0 +1,32 @@
+<div class="p-card p-p-4">
+  <h3>Araç Girişi</h3>
+  <div class="p-fluid p-formgrid p-grid">
+    <div class="p-field p-col-12 p-md-6">
+      <label for="slot">Park Yeri</label>
+      <p-select
+        id="slot"
+        [options]="availableSlots"
+        [(ngModel)]="selectedSlot"
+        optionLabel="label"
+        optionValue="value"
+        placeholder="Park yeri seçiniz"
+        [showClear]="true">
+      </p-select>
+    </div>
+    <div class="p-field p-col-12 p-md-6">
+      <label for="plate">Araç Plakası</label>
+      <input id="plate" type="text" pInputText [(ngModel)]="plate" placeholder="Örn: 34 ABC 123" />
+    </div>
+  </div>
+  <div class="p-mt-3">
+    <button
+      pButton
+      type="button"
+      label="Aracı Kaydet"
+      icon="pi pi-check"
+      (click)="onSubmit()"
+      [disabled]="!selectedSlot || !plate.trim()">
+    </button>
+  </div>
+</div>
+
